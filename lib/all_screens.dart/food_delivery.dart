@@ -1,6 +1,5 @@
-
-
 import 'package:flutter/material.dart';
+import 'package:food_delivery/onborder_screen.dart';
 
 class FoodDelivery extends StatelessWidget {
   const FoodDelivery({super.key});
@@ -9,8 +8,7 @@ class FoodDelivery extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(),
-      
+      home: OnborderScreen(),
     );
   }
 }
