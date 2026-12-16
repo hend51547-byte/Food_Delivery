@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class DiscoverContainerItem extends StatelessWidget {
-  const new({super.key});
+  const DiscoverContainerItem({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +152,7 @@ class DiscoverContainerItem extends StatelessWidget {
 
 class FoodContainer extends StatelessWidget {
   final String image;
-  const new({
+  const FoodContainer({
     super.key, required this.image,
   });
 

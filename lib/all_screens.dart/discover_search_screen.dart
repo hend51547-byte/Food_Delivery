@@ -4,7 +4,7 @@ import 'package:food_delivery/custom_widgets/text_field_widget.dart';
 import 'package:food_delivery/model/recommended_items_data.dart';
 
 class DiscoverSearchScreen extends StatelessWidget {
-  const new({super.key});
+  const DiscoverSearchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

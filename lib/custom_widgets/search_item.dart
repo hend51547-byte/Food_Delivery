@@ -7,7 +7,7 @@ class SearchItem extends StatelessWidget {
   final String? addImage;
   final double? width;
   
-  const new({super.key, required this.recommendedItems, this.addImage, this.width});
+  const SearchItem({super.key, required this.recommendedItems, this.addImage, this.width});
 
   @override
   Widget build(BuildContext context) {

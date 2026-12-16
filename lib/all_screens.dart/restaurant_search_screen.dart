@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:food_delivery/custom_widgets/text_field_widget.dart';
 
 class RestaurantSearchScreen extends StatelessWidget {
-  const new({super.key});
+  const RestaurantSearchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

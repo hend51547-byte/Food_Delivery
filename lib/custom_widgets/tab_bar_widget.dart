@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class TabBarWidget extends StatelessWidget {
-  const new({super.key});
+  const TabBarWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

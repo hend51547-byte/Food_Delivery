@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class MoreOptionBottomSheet extends StatelessWidget {
-  const new({super.key});
+  const MoreOptionBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {

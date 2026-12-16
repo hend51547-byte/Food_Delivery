@@ -10,7 +10,7 @@ import 'package:food_delivery/model/category_data.dart';
 import 'package:food_delivery/model/items_data.dart';
 
 class RestaurantScreen extends StatefulWidget {
-  const new({super.key});
+  const RestaurantScreen({super.key});
 
   @override
   State<RestaurantScreen> createState() => _RestaurantScreenState();
