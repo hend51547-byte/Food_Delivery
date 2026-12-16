@@ -1,6 +1,8 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/discover_screen.dart';
+
 
 class FoodDelivery extends StatelessWidget {
   const FoodDelivery({super.key});
@@ -9,7 +11,10 @@ class FoodDelivery extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(),
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white
+      ),
+      home:DiscoverScreen(),
       
     );
   }
