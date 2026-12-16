@@ -5,7 +5,7 @@ import 'package:food_delivery/custom_widgets.dart/drink_type.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
 
 class MealCollapsed extends StatefulWidget {
-  const new({super.key});
+  const MealCollapsed({super.key});
 
   @override
   State<MealCollapsed> createState() => _MealCollapsedState();

@@ -4,7 +4,7 @@ import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
 
 class EditAddOn extends StatefulWidget {
-  const new({super.key});
+  const EditAddOn({super.key});
 
   @override
   State<EditAddOn> createState() => _EditAddOnState();
