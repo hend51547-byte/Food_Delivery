@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:food_delivery/signup_screen.dart';
+import 'package:food_delivery/widgets/bottn_nav_bar.dart';
+import 'package:food_delivery/widgets/fields.dart';
+import 'package:food_delivery/widgets/nav_bar.dart';
+import 'package:food_delivery/widgets/register_by.dart';
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.sizeOf(
+      context,
+    ).width.clamp(0.0, 600.0).toDouble();
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 600),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          SizedBox(height: 8),
+                          Text(
+                            "Welcome!",
+                            style: TextStyle(fontSize: 36, fontWeight: .w500),
+                          ),
+                          Text(
+                            "Sign up or Login to your Account",
+                            style: TextStyle(
+                              fontSize: 17,
+                              color: Color(0xff6A798A),
+                            ),
+                          ),
+                          SizedBox(height: 15),
+                          NavBar(
+                            currentIndex: 0,
+                            onChanged: (int value) {
+                              if (value == 1) {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => SignupScreen(),
+                                  ),
+                                );
+                              }
+                            },
+                          ),
+                          SizedBox(height: 20),
+                          Text("Email Address", style: TextStyle(fontSize: 17)),
+                          SizedBox(height: 8),
+                          Fields(
+                            hinttext: "Enter your Email",
+                            obscuretext: false,
+                          ),
+                          SizedBox(height: 20),
+                          Text("Password", style: TextStyle(fontSize: 17)),
+                          SizedBox(height: 8),
+                          Fields(
+                            hinttext: "Enter your Password",
+                            obscuretext: true,
+                          ),
+
+                          TextButton(
+                            onPressed: () {},
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: Text(
+                                "Forgot Password?",
+                                style: TextStyle(
+                                  color: Color(0xff6A798A),
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Color(0xff6A798A),
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 25),
+                          Row(
+                            children: [
+                              Text(
+                                "Or Login Using:",
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  color: Color(0xff6A798A),
+                                ),
+                              ),
+                              SizedBox(width: 5),
+                              Expanded(
+                                child: Divider(color: Color(0xffD5DEE7)),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 20),
+                          Wrap(
+                            spacing: 20,
+                            runSpacing: 10,
+                            children: [
+                              RegisterBy(image: "assets/register/google.png"),
+                              RegisterBy(image: "assets/register/appel.png"),
+                              RegisterBy(image: "assets/register/facebook.png"),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  BottonNavBar(
+                    width: width - 32,
+                    text: 'Login',
+                    nameicon: Icons.arrow_forward_ios,
+                  ),
+                  SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
