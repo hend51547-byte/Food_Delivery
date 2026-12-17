@@ -1,25 +1,3 @@
-// import 'package:flutter/material.dart';
-// import 'package:google_maps_flutter/google_maps_flutter.dart';
-
-// class Location extends StatefulWidget {
-//   const new({super.key});
-
-//   @override
-//   State<Location> createState() => _LocationState();
-// }
-
-// class _LocationState extends State<Location> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: GoogleMap(
-//         initialCameraPosition: CameraPosition(
-//           target: LatLng(26.820553, 30.802498),
-//         ),
-//       ),
-//     );
-//   }
-// }
 
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';

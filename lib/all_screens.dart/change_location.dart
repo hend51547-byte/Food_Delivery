@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:food_delivery/all_screens.dart/edit_address.dart';
-import 'package:food_delivery/all_screens.dart/location.dart';
-import 'package:food_delivery/all_screens.dart/meal_collapsed.dart';
 import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
 
 class ChangeLocation extends StatefulWidget {
-  const new({super.key});
+  const ChangeLocation({super.key});
 
   @override
   State<ChangeLocation> createState() => _ChangeLocationState();
@@ -151,7 +149,7 @@ class _ChangeLocationState extends State<ChangeLocation> {
 }
 
 class TextFormFeild extends StatelessWidget {
-  const new({super.key});
+  const TextFormFeild({super.key});
 
   @override
   Widget build(BuildContext context) {

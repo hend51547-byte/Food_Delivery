@@ -5,7 +5,7 @@ import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
 
 class EditAddress extends StatefulWidget {
-  const new({super.key});
+  const EditAddress({super.key});
 
   @override
   State<EditAddress> createState() => _EditAddressState();
