@@ -4,7 +4,8 @@ import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
 
 class EditAddOn extends StatefulWidget {
-  const EditAddOn({super.key});
+  final int? initialSelection;
+  const EditAddOn({super.key, this.initialSelection});
 
   @override
   State<EditAddOn> createState() => _EditAddOnState();
@@ -12,6 +13,12 @@ class EditAddOn extends StatefulWidget {
 
 class _EditAddOnState extends State<EditAddOn> {
   int? selectedvalue;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedvalue = widget.initialSelection;
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,7 +31,10 @@ class _EditAddOnState extends State<EditAddOn> {
                 child: Row(
                   children: [
                     SizedBox(height: 12),
-                    Icon(Icons.arrow_back),
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Icon(Icons.arrow_back),
+                    ),
                     TextWidget(
                       title: "Western BBQ ... Meal",
                       color: Color(0xff292D32),
@@ -106,10 +116,13 @@ class _EditAddOnState extends State<EditAddOn> {
                         num: 5,
                       ),
                       SizedBox(height: 160),
-                      LongContainer(
-                        containerColor: Color(0xff292D32),
-                        icon: Icons.check_circle,
-                        text: "Save",
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context, selectedvalue),
+                        child: LongContainer(
+                          containerColor: Color(0xff292D32),
+                          icon: Icons.check_circle,
+                          text: "Save",
+                        ),
                       ),
                     ],
                   ),

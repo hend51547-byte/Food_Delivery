@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:food_delivery/utensils_screen.dart';
 import 'package:food_delivery/widgets/custom_bottom_nav_bar.dart';
 import 'package:food_delivery/widgets/see_all_circle_HomeScreen.dart';
 import 'package:food_delivery/widgets/trending_card_HomeScreen.dart';
@@ -172,10 +173,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     image: 'assets/Sweets.png',
                     isNew: false,
                   ),
-                  CategoryItem(
-                    title: 'Utensils',
-                    image: 'assets/Utensils.png',
-                    isNew: true,
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const UtensilsScreen(),
+                        ),
+                      );
+                    },
+                    child: CategoryItem(
+                      title: 'Utensils',
+                      image: 'assets/Utensils.png',
+                      isNew: true,
+                    ),
                   ),
                   const SeeAllCircle(),
                 ],

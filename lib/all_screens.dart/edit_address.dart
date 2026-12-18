@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:food_delivery/all_screens.dart/change_location.dart';
 import 'package:food_delivery/all_screens.dart/location.dart';
@@ -31,12 +32,18 @@ class _EditAddressState extends State<EditAddress> {
                   color: Color(0xffEFF2F5),
                 ),
 
-                child: Icon(Icons.close),
+                child: GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Icon(Icons.close),
+                ),
               ),
             ),
             Row(
               children: [
-                Icon(Icons.arrow_back),
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Icon(Icons.arrow_back),
+                ),
                 SizedBox(width: 4),
                 TextWidget(
                   title: "Back",
@@ -214,10 +221,13 @@ class _EditAddressState extends State<EditAddress> {
             
 
             SizedBox(height: 35),
-            LongContainer(
-              containerColor: Color(0xffF4739E),
-              icon: Icons.check_circle,
-              text: "Save and Use",
+            GestureDetector(
+              onTap: () => Navigator.pop(context, true),
+              child: LongContainer(
+                containerColor: Color(0xffF4739E),
+                icon: Icons.check_circle,
+                text: "Save and Use",
+              ),
             ),
           ],
         ),

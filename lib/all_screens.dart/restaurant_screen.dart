@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/meal_collapsed.dart';
 import 'package:food_delivery/all_screens.dart/restaurant_search_screen.dart';
 import 'package:food_delivery/custom_widgets/category_container.dart';
 import 'package:food_delivery/custom_widgets/items_container.dart';
@@ -24,7 +25,10 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        leading: Icon(Icons.arrow_back_sharp),
+        leading: GestureDetector(
+          onTap: () => Navigator.maybePop(context),
+          child: Icon(Icons.arrow_back_sharp),
+        ),
         titleSpacing: 0,
         title: Text(
           "Back",
@@ -201,8 +205,13 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
               SizedBox(
                 height: 150,
                 child: ListView.separated(
-                  itemBuilder: (context, index) =>
-                      ItemsContainer(itemsData: items[index]),
+                  itemBuilder: (context, index) => GestureDetector(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => MealCollapsed()),
+                    ),
+                    child: ItemsContainer(itemsData: items[index]),
+                  ),
                   separatorBuilder: (context, index) => Divider(height: 30),
                   itemCount: items.length,
                 ),

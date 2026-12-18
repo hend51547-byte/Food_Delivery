@@ -4,7 +4,8 @@ import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
 
 class ChangeLocation extends StatefulWidget {
-  const ChangeLocation({super.key});
+  final bool asSheet;
+  const ChangeLocation({super.key, this.asSheet = false});
 
   @override
   State<ChangeLocation> createState() => _ChangeLocationState();
@@ -17,14 +18,24 @@ class _ChangeLocationState extends State<ChangeLocation> {
     double hight = MediaQuery.sizeOf(context).height;
     double width = MediaQuery.sizeOf(context).width;
     print(hight);
-    return Scaffold(
-      body: InkWell(
-        onTap: () => showModalBottomSheet(
-          isScrollControlled: true,
-          constraints: BoxConstraints(maxHeight: 790),
-          context: context,
+    Widget sheetContent(BuildContext context) {
+      Future<void> openEditAddress() async {
+                        final saved = await showModalBottomSheet<bool>(
+                          isScrollControlled: true,
+                          constraints: BoxConstraints(maxHeight: 790),
+                          context: context,
+                          builder: (context) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 10),
+                              child: EditAddress(),
+                            );
+                          },
+                        );
+                        if (saved == true && context.mounted) {
+                          Navigator.pop(context);
+                        }
+                      }
 
-          builder: (context) {
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
               child: SingleChildScrollView(
@@ -42,14 +53,20 @@ class _ChangeLocationState extends State<ChangeLocation> {
                           color: Color(0xffD5DEE7),
                         ),
 
-                        child: Icon(Icons.close),
+                        child: GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: Icon(Icons.close),
+                        ),
                       ),
                     ),
-                    TextWidget(
-                      title: "Edit Address",
-                      color: Color(0xff292D32),
-                      fontWeight: FontWeight(500),
-                      fontsize: 24,
+                    GestureDetector(
+                      onTap: openEditAddress,
+                      child: TextWidget(
+                        title: "Edit Address",
+                        color: Color(0xff292D32),
+                        fontWeight: FontWeight(500),
+                        fontsize: 24,
+                      ),
                     ),
                     SizedBox(height: 8),
                     TextFormField(
@@ -119,17 +136,7 @@ class _ChangeLocationState extends State<ChangeLocation> {
                     Divider(height: 30, color: Color(0xffD5DEE7)),
                     SizedBox(height: 180),
                     InkWell(
-                      onTap: () => showModalBottomSheet(
-                        isScrollControlled: true,
-                        constraints: BoxConstraints(maxHeight: 790),
-                        context: context,
-                        builder: (context) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 10),
-                            child: EditAddress(),
-                          );
-                        },
-                      ),
+                      onTap: openEditAddress,
                       child: LongContainer(
                         containerColor: Color(0xff45B8E9),
                         icon: Icons.check_circle,
@@ -140,8 +147,21 @@ class _ChangeLocationState extends State<ChangeLocation> {
                 ),
               ),
             );
-          },
-        ),
+    }
+    if (widget.asSheet) return sheetContent(context);
+    return Scaffold(
+      body: InkWell(
+        onTap: () async {
+          final address = await showModalBottomSheet<String>(
+            isScrollControlled: true,
+            constraints: BoxConstraints(maxHeight: 790),
+            context: context,
+            builder: sheetContent,
+          );
+          if (address != null && context.mounted) {
+            Navigator.pop(context, address);
+          }
+        },
         child: SafeArea(child: Text("data")),
       ),
     );
@@ -184,12 +204,15 @@ class Rowaddress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon),
-        SizedBox(width: 15),
-        TextWidget(title: title, color: Color(0xff292D32), fontsize: 17),
-      ],
+    return GestureDetector(
+      onTap: () => Navigator.pop(context, title),
+      child: Row(
+        children: [
+          Icon(icon),
+          SizedBox(width: 15),
+          TextWidget(title: title, color: Color(0xff292D32), fontsize: 17),
+        ],
+      ),
     );
   }
 }

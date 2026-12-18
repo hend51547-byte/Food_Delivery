@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/edit_add_on.dart';
 import 'package:food_delivery/custom_widgets.dart/bottom_custom.dart';
 import 'package:food_delivery/custom_widgets.dart/cheeseburger.dart';
 import 'package:food_delivery/custom_widgets.dart/drink_type.dart';
@@ -14,11 +15,25 @@ class MealCollapsed extends StatefulWidget {
 class _MealCollapsedState extends State<MealCollapsed> {
   int? isSelected;
   int? selectedvalue;
+  final List<String> juiceNames = [
+    "Fruit Punch Juice",
+    "Orange Juice",
+    "Ginger Shot Juice",
+    "Sweet Guava Juice",
+    "Tangy Tomato Juice",
+  ];
+  final List<String> juiceImages = [
+    "assets/punch juice.png",
+    "assets/orange huice.png",
+    "assets/Ginger huice.png",
+    "assets/sweet Guva juice.png",
+    "assets/tang juice.png",
+  ];
   bool isFavourite = false;
 
   @override
   Widget build(BuildContext context) {
-    double width=MediaQuery.sizeOf(context).width;
+    double width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -29,10 +44,11 @@ class _MealCollapsedState extends State<MealCollapsed> {
                 child: Column(
                   children: [
                     Row(
-                     
                       children: [
                         IconButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
                           icon: Icon(Icons.arrow_back),
                         ),
                         Expanded(
@@ -50,12 +66,13 @@ class _MealCollapsedState extends State<MealCollapsed> {
                       ],
                     ),
                     SizedBox(height: 30),
-                  
-                      
-                      
-                       FittedBox(
-                         child: Column(mainAxisSize: MainAxisSize.max,crossAxisAlignment:CrossAxisAlignment.start,
-                          children: [ Image.asset("assets/Big western.png"),
+
+                    FittedBox(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Image.asset("assets/Big western.png"),
                           SizedBox(height: 6),
                           TextWidget(
                             title: "Western BBQ\nCheeseburger Meal",
@@ -70,20 +87,19 @@ class _MealCollapsedState extends State<MealCollapsed> {
                                 title: "340-400 Cals",
                                 color: Color(0xffB3BFCB),
                                 fontsize: 14,
-                              ), SizedBox(width: 4),
-                              Icon(Icons.help_outline_rounded),],
-                         ),
-                              
+                              ),
+                              SizedBox(width: 4),
+                              Icon(Icons.help_outline_rounded),
                             ],
                           ),
-                       ),
-                 
-                  
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
               SizedBox(height: 25),
-             
+
               RowItem(
                 title: "Side Item",
                 subtitle: "REQUIRED",
@@ -111,8 +127,13 @@ class _MealCollapsedState extends State<MealCollapsed> {
                             children: [
                               Image.asset("assets/large fries.png"),
                               SizedBox(width: 2),
-                              Expanded(child: TextWidget(title: "Large Fries",color: Color(0xff292D32),)),
-                              
+                              Expanded(
+                                child: TextWidget(
+                                  title: "Large Fries",
+                                  color: Color(0xff292D32),
+                                ),
+                              ),
+
                               TextWidget(
                                 title: "+\$2.99",
                                 color: Color(0xff292D3299),
@@ -149,7 +170,6 @@ class _MealCollapsedState extends State<MealCollapsed> {
                             children: [
                               Text("Soft Drinks"),
                               Radio(value: 3, activeColor: Color(0XFFF4739E)),
-                              
                             ],
                           ),
                           Row(
@@ -159,12 +179,26 @@ class _MealCollapsedState extends State<MealCollapsed> {
                               Radio(value: 4, activeColor: Color(0XFFF4739E)),
                             ],
                           ),
-                          Container1(
-                            Text: "Fruit Punch Juice",
-                            border: Color(0xffB3BFCB),
-                            fontColor: Color(0xff292D32),
-                            image: "assets/punch juice.png",
-                            width: 358,
+                          GestureDetector(
+                            onTap: () async {
+                              final result = await Navigator.push<int>(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => EditAddOn(
+                                    initialSelection: selectedvalue ?? 1,
+                                  ),
+                                ),
+                              );
+                              if (!mounted || result == null) return;
+                              setState(() => selectedvalue = result);
+                            },
+                            child: Container1(
+                              Text: juiceNames[(selectedvalue ?? 1) - 1],
+                              border: Color(0xffB3BFCB),
+                              fontColor: Color(0xff292D32),
+                              image: juiceImages[(selectedvalue ?? 1) - 1],
+                              width: 358,
+                            ),
                           ),
                         ],
                       ),
@@ -300,8 +334,6 @@ class _RowItemState extends State<RowItem> {
     );
   }
 }
-
-
 
 class Circle_container extends StatelessWidget {
   final IconData icon;

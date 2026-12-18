@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/custom_widgets.dart/bottom_custom.dart';
 
-class UtensilsProduct extends StatelessWidget {
+class UtensilsProduct extends StatefulWidget {
   const UtensilsProduct({super.key});
 
+  @override
+  State<UtensilsProduct> createState() => _UtensilsProductState();
+}
+
+bool isFavourite = false;
+
+class _UtensilsProductState extends State<UtensilsProduct> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,16 +24,14 @@ class UtensilsProduct extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       crossAxisAlignment: .start,
                       children: [
                         Row(
                           children: [
                             InkWell(
-                              onTap: () {},
+                              onTap: () => Navigator.pop(context),
                               child: Icon(Icons.arrow_back),
                             ),
                             SizedBox(width: 3),
@@ -45,9 +51,7 @@ class UtensilsProduct extends StatelessWidget {
                                 horizontal: 1,
                                 vertical: 1,
                               ),
-                              label: Icon(
-                                Icons.more_horiz_outlined,
-                              ),
+                              label: Icon(Icons.more_horiz_outlined),
                               backgroundColor: Colors.white,
                             ),
                           ],
@@ -136,13 +140,8 @@ class UtensilsProduct extends StatelessWidget {
 
                   Container(
                     width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Color(0xffEFF2F5),
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    decoration: BoxDecoration(color: Color(0xffEFF2F5)),
                     child: Row(
                       mainAxisAlignment: .spaceBetween,
                       children: [
@@ -164,9 +163,7 @@ class UtensilsProduct extends StatelessWidget {
                   ),
 
                   Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       children: [
                         SizedBox(height: 7),
@@ -203,6 +200,22 @@ class UtensilsProduct extends StatelessWidget {
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                  GestureDetector(
+                    onDoubleTap: () {
+                      setState(() {
+                        isFavourite = !isFavourite;
+                      });
+                    },
+                    child: BottomCustom(
+                      containercolor: isFavourite
+                          ? Color(0xffEFF2F5)
+                          : Color.fromARGB(244, 242, 184, 224),
+                      iconcolor: isFavourite
+                          ? Color(0xffB3BFCB)
+                          : Color(0xffF4739E),
+                      price: "\$6.69",
                     ),
                   ),
                 ],
