@@ -201,11 +201,7 @@ class _UtensilsProductState extends State<UtensilsProduct> {
                         ),
 
                         SizedBox(height: 50),
-                        BottomCustom(
-                          containercolor: Color(0xffEFF2F5),
-                          iconcolor: Color(0xffB3BFCB),
-                          price: "\$12.00",
-                        ),
+                      
                       ],
                     ),
                   ),

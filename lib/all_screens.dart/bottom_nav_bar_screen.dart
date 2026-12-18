@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:food_delivery/all_screens.dart/discover_screen.dart';
+import 'package:food_delivery/all_screens.dart/profile_screen.dart';
 import 'package:food_delivery/home_screen.dart';
 
 class BottomNavBarScreen extends StatefulWidget {
@@ -17,7 +18,7 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
     DiscoverScreen(),
 
     DiscoverScreen(),
-    DiscoverScreen(),
+    ProfileScreen(),
 
   ];
   @override

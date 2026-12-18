@@ -15,8 +15,9 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
   }
 
-  void nextPage() {
-    Future.delayed(Duration(seconds: 5), () {
+
+   void nextPage() {
+    Future.delayed(Duration(seconds: 4), () {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -24,12 +25,19 @@ class _SplashScreenState extends State<SplashScreen> {
             return OnborderScreen();
           },
         ),
+        
       );
     });
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return Image.asset("assets/splash.png");
+    @override
+    Widget build(BuildContext context) {
+      double width = MediaQuery.sizeOf(context).width;
+      double heigth = MediaQuery.sizeOf(context).height;
+      return Container(
+        width: width,
+        height: heigth,
+        child: Image.asset("assets/splash.png", fit: BoxFit.fill),
+      );
+    }
   }
-}
+
