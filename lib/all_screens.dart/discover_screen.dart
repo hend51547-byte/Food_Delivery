@@ -30,7 +30,18 @@ class DiscoverScreen extends StatelessWidget {
                 Spacer(),
                 InkWell(onTap: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => DiscoverSearchScreen(),));
-                }, child: Icon(Icons.search)),
+                }, child: InkWell(onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return DiscoverSearchScreen();
+                    },
+                  ),
+                ),
+
+
+                  
+                  child: Icon(Icons.search))),
                 SizedBox(width: 25),
                 Icon(Icons.shopping_bag_outlined),
               ],

@@ -117,10 +117,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-                  BottonNavBar(
-                    width: width - 32,
-                    text: 'Login',
-                    nameicon: Icons.arrow_forward_ios,
+                  InkWell(
+                    onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return SignupScreen();
+                    },
+                  ),
+                ),
+                    child: BottonNavBar(
+                      width: width - 32,
+                      text: 'Login',
+                      nameicon: Icons.arrow_forward_ios,
+                    ),
                   ),
                   SizedBox(height: 20),
                 ],

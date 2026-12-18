@@ -3,6 +3,7 @@ import 'package:food_delivery/all_screens.dart/change_location.dart';
 import 'package:food_delivery/all_screens.dart/location.dart';
 import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
+import 'package:food_delivery/home_screen.dart';
 
 class EditAddress extends StatefulWidget {
   const EditAddress({super.key});
@@ -23,26 +24,54 @@ class _EditAddressState extends State<EditAddress> {
           children: [
             Align(
               alignment: AlignmentGeometry.centerEnd,
-              child: Container(
-                width: 43,
-                height: 43,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  color: Color(0xffEFF2F5),
-                ),
+              child: InkWell(
 
-                child: Icon(Icons.close),
+
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return ChangeLocation();
+                    },
+                  ),
+                ),
+                child: Container(
+                  width: 43,
+                  height: 43,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: Color(0xffEFF2F5),
+                  ),
+                
+                  child: Icon(Icons.close),
+                ),
               ),
             ),
             Row(
               children: [
                 Icon(Icons.arrow_back),
                 SizedBox(width: 4),
-                TextWidget(
-                  title: "Back",
-                  color: Color(0xff292D32),
-                  fontWeight: FontWeight(500),
-                  fontsize: 14,
+                InkWell(
+
+
+                  child: InkWell(
+
+
+                     onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return ChangeLocation();
+                    },
+                  ),
+                ),
+                    child: TextWidget(
+                      title: "Back",
+                      color: Color(0xff292D32),
+                      fontWeight: FontWeight(500),
+                      fontsize: 14,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -214,10 +243,21 @@ class _EditAddressState extends State<EditAddress> {
             
 
             SizedBox(height: 35),
-            LongContainer(
-              containerColor: Color(0xffF4739E),
-              icon: Icons.check_circle,
-              text: "Save and Use",
+            InkWell(
+
+               onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return HomeScreen();
+                    },
+                  ),
+                ),
+              child: LongContainer(
+                containerColor: Color(0xffF4739E),
+                icon: Icons.check_circle,
+                text: "Save and Use",
+              ),
             ),
           ],
         ),

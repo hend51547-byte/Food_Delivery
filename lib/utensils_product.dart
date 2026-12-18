@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/custom_widgets.dart/bottom_custom.dart';
 
 class UtensilsProduct extends StatelessWidget {
   const UtensilsProduct({super.key});
@@ -16,9 +17,7 @@ class UtensilsProduct extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       crossAxisAlignment: .start,
                       children: [
@@ -45,9 +44,7 @@ class UtensilsProduct extends StatelessWidget {
                                 horizontal: 1,
                                 vertical: 1,
                               ),
-                              label: Icon(
-                                Icons.more_horiz_outlined,
-                              ),
+                              label: Icon(Icons.more_horiz_outlined),
                               backgroundColor: Colors.white,
                             ),
                           ],
@@ -136,13 +133,8 @@ class UtensilsProduct extends StatelessWidget {
 
                   Container(
                     width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Color(0xffEFF2F5),
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    decoration: BoxDecoration(color: Color(0xffEFF2F5)),
                     child: Row(
                       mainAxisAlignment: .spaceBetween,
                       children: [
@@ -164,9 +156,7 @@ class UtensilsProduct extends StatelessWidget {
                   ),
 
                   Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       children: [
                         SizedBox(height: 7),
@@ -202,7 +192,13 @@ class UtensilsProduct extends StatelessWidget {
                             ),
                           ),
                         ),
-                        
+
+                        SizedBox(height: 50),
+                        BottomCustom(
+                          containercolor: Color(0xffEFF2F5),
+                          iconcolor: Color(0xffB3BFCB),
+                          price: "\$12.00",
+                        ),
                       ],
                     ),
                   ),
