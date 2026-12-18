@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
 class BottonNavBar extends StatelessWidget {
-  const BottonNavBar({super.key, required this.width, required this.text, required this.nameicon});
-
+  const BottonNavBar({super.key, required this.width, required this.text, required this.nameicon, required this.onPressed});
+final VoidCallback onPressed;
   final double width;
   final String text;
   final IconData nameicon;
   @override
   Widget build(BuildContext context) {
+   
+
     return ElevatedButton(
+      
       style: ElevatedButton.styleFrom(
         minimumSize: Size(
           width * 0.9,
@@ -16,7 +19,7 @@ class BottonNavBar extends StatelessWidget {
         ),
         backgroundColor: Color(0xffBBE8FB),
       ),
-      onPressed: () {},
+      onPressed: onPressed,
       child: Row(
         mainAxisAlignment: .center,
         children: [

@@ -19,9 +19,9 @@ class _SignupScreenState extends State<SignupScreen> {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.sizeOf(
-      context,
-    ).width.clamp(0.0, 600.0).toDouble();
+    double width = MediaQuery.sizeOf(context).width
+        .clamp(0.0, 600.0)
+        .toDouble();
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -115,6 +115,12 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
                   BottonNavBar(
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => LoginScreen()),
+                      );
+                    },
                     width: width - 32,
                     text: 'Login',
                     nameicon: Icons.arrow_forward_ios,

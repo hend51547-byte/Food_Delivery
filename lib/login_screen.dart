@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/home_screen.dart';
 import 'package:food_delivery/signup_screen.dart';
 import 'package:food_delivery/widgets/bottn_nav_bar.dart';
 import 'package:food_delivery/widgets/fields.dart';
@@ -15,9 +16,9 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.sizeOf(
-      context,
-    ).width.clamp(0.0, 600.0).toDouble();
+    double width = MediaQuery.sizeOf(context).width
+        .clamp(0.0, 600.0)
+        .toDouble();
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -118,6 +119,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   BottonNavBar(
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomeScreen()),
+                      );
+                    },
                     width: width - 32,
                     text: 'Login',
                     nameicon: Icons.arrow_forward_ios,
