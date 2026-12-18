@@ -147,6 +147,7 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                       (constraints.maxWidth - 30) / categores.length;
                   if (width < 600) {
                     return Padding(
+                      
                       padding: const EdgeInsets.symmetric(horizontal: 20.0),
                       child: SizedBox(
                         height: 50,
