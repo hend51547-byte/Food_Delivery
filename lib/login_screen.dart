@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/home_screen.dart';
 import 'package:food_delivery/signup_screen.dart';
 import 'package:food_delivery/widgets/bottn_nav_bar.dart';
 import 'package:food_delivery/widgets/fields.dart';
 import 'package:food_delivery/widgets/nav_bar.dart';
 import 'package:food_delivery/widgets/register_by.dart';
-
+import 'package:food_delivery/all_screens.dart/bottom_nav_bar_screen.dart';
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -15,9 +16,9 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.sizeOf(
-      context,
-    ).width.clamp(0.0, 600.0).toDouble();
+    double width = MediaQuery.sizeOf(context).width
+        .clamp(0.0, 600.0)
+        .toDouble();
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -117,20 +118,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return SignupScreen();
+                  BottonNavBar(
+                    onPressed: () {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) =>const BottomNavBarScreen()),
+                        (Route)=>false
+                      );
                     },
-                  ),
-                ),
-                    child: BottonNavBar(
-                      width: width - 32,
-                      text: 'Login',
-                      nameicon: Icons.arrow_forward_ios,
-                    ),
+                    width: width - 32,
+                    text: 'Login',
+                    nameicon: Icons.arrow_forward_ios,
                   ),
                   SizedBox(height: 20),
                 ],

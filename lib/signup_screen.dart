@@ -1,4 +1,3 @@
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:food_delivery/login_screen.dart';
 import 'package:food_delivery/phone_verification_screen.dart';
@@ -7,7 +6,6 @@ import 'package:food_delivery/widgets/fields.dart';
 import 'package:food_delivery/widgets/nav_bar.dart';
 import 'package:food_delivery/widgets/register_by.dart';
 import 'package:food_delivery/widgets/tel_fildes.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -20,9 +18,9 @@ class _SignupScreenState extends State<SignupScreen> {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.sizeOf(
-      context,
-    ).width.clamp(0.0, 600.0).toDouble();
+    double width = MediaQuery.sizeOf(context).width
+        .clamp(0.0, 600.0)
+        .toDouble();
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -115,20 +113,18 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return PhoneVerificationScreen();
-                        },
-                      ),
-                    ),
-                    child: BottonNavBar(
-                      width: width - 32,
-                      text: 'Login',
-                      nameicon: Icons.arrow_forward_ios,
-                    ),
+                  BottonNavBar(
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => PhoneVerificationScreen(),
+                        ),
+                      );
+                    },
+                    width: width - 32,
+                    text: 'Login',
+                    nameicon: Icons.arrow_forward_ios,
                   ),
                   SizedBox(height: 20),
                 ],

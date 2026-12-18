@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/bottom_nav_bar_screen.dart';
 import 'package:food_delivery/home_screen.dart';
 
 class PhoneVerificationFilledScreen extends StatelessWidget {
@@ -150,10 +151,10 @@ class PhoneVerificationFilledScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) {
-                        return HomeScreen();
+                        return BottomNavBarScreen();
                       },
                     ),
-                    (e)=>false,
+                    (e) => false,
                   ),
                   child: Container(
                     width: double.infinity,

@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:food_delivery/all_screens.dart/splash_screen.dart';
 

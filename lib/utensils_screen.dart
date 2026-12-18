@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/utensils_product.dart';
 import 'package:food_delivery/model/product_card.dart';
 import 'package:food_delivery/widgets/fields.dart';
 
@@ -22,7 +23,7 @@ class UtensilsScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          InkWell(onTap: () {}, child: Icon(Icons.arrow_back)),
+                          InkWell(onTap: () => Navigator.pop(context), child: Icon(Icons.arrow_back)),
                           SizedBox(width: 8),
                           Text("Back", style: TextStyle(fontWeight: .w500)),
                         ],
@@ -68,11 +69,22 @@ class UtensilsScreen extends StatelessWidget {
                                         5,
                                 maxCrossAxisExtent: 200,
                               ),
-                          itemBuilder: (context, index) => ProductCard(
-                            image: products[index].image,
-                            oldprice: products[index].oldprice,
-                            text: products[index].text,
-                            newprice: products[index].newprice,
+                          itemBuilder: (context, index) => GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+
+                                  builder: (context) => const  UtensilsProduct(),
+                                ),
+                              );
+                            },
+                            child: ProductCard(
+                              image: products[index].image,
+                              oldprice: products[index].oldprice,
+                              text: products[index].text,
+                              newprice: products[index].newprice,
+                            ),
                           ),
                         ),
                       ),

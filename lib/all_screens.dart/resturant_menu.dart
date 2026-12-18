@@ -3,6 +3,7 @@ import 'package:food_delivery/custom_widgets.dart/menu_costom.dart';
 import 'package:food_delivery/custom_widgets.dart/menu_model.dart';
 import 'package:food_delivery/custom_widgets.dart/oval_widget.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
+import 'package:food_delivery/all_screens.dart/meal_collapsed.dart';
 
 class ResturantMenu extends StatefulWidget {
   const ResturantMenu({super.key});
@@ -25,7 +26,12 @@ class _ResturantMenuState extends State<ResturantMenu> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  Icon(Icons.arrow_back),
+                  InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Icon(Icons.arrow_back),
+                  ),
                   SizedBox(width: 10.5),
                   Expanded(
                     child: TextWidget(
@@ -104,78 +110,70 @@ class _ResturantMenuState extends State<ResturantMenu> {
               color: Color(0xffEFF2F5),
               width: width,
               height: 59,
-              
-                
-                  child: Row(
-                              
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () {
-                            setState(() => isSelected = "breakfast");
-                          },
-                          
-                           
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: TextWidget(
-                                title: "Breakfast Menu",
-                                fontWeight: FontWeight(400),
-                                fontsize: 17,
-                                color: isSelected == "breakfast"
-                                    ? Color(0xff292D32)
-                                    : Color(0xffB3BFCB),
-                              ),
-                            ),
-                          
+
+              child: Row(
+                children: [
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        setState(() => isSelected = "breakfast");
+                      },
+
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: TextWidget(
+                          title: "Breakfast Menu",
+                          fontWeight: FontWeight(400),
+                          fontsize: 17,
+                          color: isSelected == "breakfast"
+                              ? Color(0xff292D32)
+                              : Color(0xffB3BFCB),
                         ),
                       ),
-                      SizedBox(width: 9,),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () {
-                            setState(() => isSelected = "lunch");
-                          },
-                           
-                            child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                              child: TextWidget(
-                                title: "Lunch & Dinner",
-                                fontWeight: FontWeight(400),
-                                fontsize: 17,
-                                color: isSelected == "lunch"
-                                    ? Color(0xff292D32)
-                                    : Color(0xffB3BFCB),
-                              ),
-                            ),
-                         
-                        ),
-                      ),
-                      SizedBox(width: 9,),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () {
-                            setState(() => isSelected = "overnight");
-                          },
-                          
-                            child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                              child: TextWidget(
-                                title: "overnight Menu",
-                                fontWeight: FontWeight(400),
-                                fontsize: 17,
-                                color: isSelected == "overnight"
-                                    ? Color(0xff292D32)
-                                    : Color(0xffB3BFCB),
-                              ),
-                            ),
-                         
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-             
-             
+                  SizedBox(width: 9),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        setState(() => isSelected = "lunch");
+                      },
+
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: TextWidget(
+                          title: "Lunch & Dinner",
+                          fontWeight: FontWeight(400),
+                          fontsize: 17,
+                          color: isSelected == "lunch"
+                              ? Color(0xff292D32)
+                              : Color(0xffB3BFCB),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 9),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        setState(() => isSelected = "overnight");
+                      },
+
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: TextWidget(
+                          title: "overnight Menu",
+                          fontWeight: FontWeight(400),
+                          fontsize: 17,
+                          color: isSelected == "overnight"
+                              ? Color(0xff292D32)
+                              : Color(0xffB3BFCB),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
 
             SizedBox(height: 10),
@@ -288,7 +286,17 @@ class _ResturantMenuState extends State<ResturantMenu> {
                     mainAxisExtent: 120,
                   ),
                   itemBuilder: (context, index) {
-                    return MenuCostom(menudata: menuInfo[index]);
+                    return InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => MealCollapsed(),
+                          ),
+                        );
+                      },
+                      child: MenuCostom(menudata: menuInfo[index]),
+                    );
                   },
                 ),
               ),

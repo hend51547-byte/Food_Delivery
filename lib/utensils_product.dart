@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:food_delivery/custom_widgets.dart/bottom_custom.dart';
 
-class UtensilsProduct extends StatelessWidget {
+class UtensilsProduct extends StatefulWidget {
   const UtensilsProduct({super.key});
 
+  @override
+  State<UtensilsProduct> createState() => _UtensilsProductState();
+}
+
+bool isFavourite = false;
+
+class _UtensilsProductState extends State<UtensilsProduct> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,7 +31,7 @@ class UtensilsProduct extends StatelessWidget {
                         Row(
                           children: [
                             InkWell(
-                              onTap: () {},
+                              onTap: () => Navigator.pop(context),
                               child: Icon(Icons.arrow_back),
                             ),
                             SizedBox(width: 3),
@@ -200,6 +207,22 @@ class UtensilsProduct extends StatelessWidget {
                           price: "\$12.00",
                         ),
                       ],
+                    ),
+                  ),
+                  GestureDetector(
+                    onDoubleTap: () {
+                      setState(() {
+                        isFavourite = !isFavourite;
+                      });
+                    },
+                    child: BottomCustom(
+                      containercolor: isFavourite
+                          ? Color(0xffEFF2F5)
+                          : Color.fromARGB(244, 242, 184, 224),
+                      iconcolor: isFavourite
+                          ? Color(0xffB3BFCB)
+                          : Color(0xffF4739E),
+                      price: "\$6.69",
                     ),
                   ),
                 ],
