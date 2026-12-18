@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/bottom_nav_bar_screen.dart';
 
 class BottonNavBar extends StatelessWidget {
   const BottonNavBar({super.key, required this.width, required this.text, required this.nameicon});
@@ -16,7 +17,9 @@ class BottonNavBar extends StatelessWidget {
         ),
         backgroundColor: Color(0xffBBE8FB),
       ),
-      onPressed: () {},
+      onPressed: () {
+        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => BottomNavBarScreen(),), (route) => false,);
+      },
       child: Row(
         mainAxisAlignment: .center,
         children: [
