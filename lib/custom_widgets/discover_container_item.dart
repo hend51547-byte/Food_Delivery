@@ -74,7 +74,7 @@ class DiscoverContainerItem extends StatelessWidget {
             ],
           ),
 
-          Divider(height: 40,thickness: 1, color: Color(0xffEFF2F5)),
+          Divider(height: 40, thickness: 1, color: Color(0xffEFF2F5)),
 
           Row(
             children: [
@@ -126,72 +126,71 @@ class DiscoverContainerItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
 
-              InkWell(onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return RestaurantScreen();
-                    },
+              Expanded(
+                child: InkWell(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return RestaurantScreen();
+                      },
+                    ),
                   ),
+
+                  child: FoodContainer(image: "assets/images/food1.png"),
                 ),
+              ),
 
-              
-              
-              
-              child: FoodContainer(image: "assets/images/food1.png",)),
+              SizedBox(width: 11.33),
 
-              SizedBox(width: 11.33,),
-
-              InkWell(onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return RestaurantScreen();
-                    },
+              Expanded(
+                child: InkWell(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return RestaurantScreen();
+                      },
+                    ),
                   ),
+                
+                  child: FoodContainer(image: "assets/images/food2.png"),
                 ),
-                
-                
-                child: FoodContainer(image: "assets/images/food2.png",)),
+              ),
 
-              SizedBox(width: 11.33,),
+              SizedBox(width: 11.33),
 
-              InkWell(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return RestaurantScreen();
-                    },
+              Expanded(
+                child: InkWell(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return RestaurantScreen();
+                      },
+                    ),
                   ),
+                
+                  child: FoodContainer(image: "assets/images/food4.png"),
                 ),
-                
-                
-                
-                
-                
-                
-                child: FoodContainer(image: "assets/images/food4.png",)),
+              ),
 
-              SizedBox(width: 11.33,),
+              SizedBox(width: 11.33),
 
-              InkWell(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return RestaurantScreen();
-                    },
+              Expanded(
+                child: InkWell(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return RestaurantScreen();
+                      },
+                    ),
                   ),
+                
+                  child: FoodContainer(image: "assets/images/food3.png"),
                 ),
-                
-                
-                
-                child: FoodContainer(image: "assets/images/food3.png",)),
-
-              
-
-              
+              ),
             ],
           ),
         ],
@@ -202,22 +201,18 @@ class DiscoverContainerItem extends StatelessWidget {
 
 class FoodContainer extends StatelessWidget {
   final String image;
-  const FoodContainer({
-    super.key, required this.image,
-  });
+  const FoodContainer({super.key, required this.image});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Color(0xffEFF2F5),
-        ),
-        child: Image.asset(image),
+    return Container(
+      height: 64,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Color(0xffEFF2F5),
       ),
+      child: Image.asset(image),
     );
   }
 }

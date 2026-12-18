@@ -192,6 +192,7 @@ class UtensilsProduct extends StatelessWidget {
                             ),
                           ),
                         ),
+
                         SizedBox(height: 50),
                         BottomCustom(
                           containercolor: Color(0xffEFF2F5),

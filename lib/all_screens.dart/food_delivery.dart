@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:food_delivery/all_screens.dart/splash_screen.dart';
 
-
-
-
 class FoodDelivery extends StatelessWidget {
   const FoodDelivery({super.key});
 
@@ -12,16 +9,9 @@ class FoodDelivery extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white
-      ),
-
+      theme: ThemeData(scaffoldBackgroundColor: Colors.white),
 
       home: SplashScreen(),
-
-      
-      
-
     );
   }
 }
