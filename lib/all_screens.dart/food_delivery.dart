@@ -1,7 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-
-import 'package:food_delivery/onborder_screen.dart';
+import 'package:food_delivery/all_screens.dart/splash_screen.dart';
 
 class FoodDelivery extends StatelessWidget {
   const FoodDelivery({super.key});
@@ -13,7 +12,7 @@ class FoodDelivery extends StatelessWidget {
 
       theme: ThemeData(scaffoldBackgroundColor: Colors.white),
 
-      home: OnborderScreen(),
+      home: SplashScreen(),
     );
   }
 }

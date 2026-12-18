@@ -1,12 +1,11 @@
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:food_delivery/login_screen.dart';
+import 'package:food_delivery/phone_verification_screen.dart';
 import 'package:food_delivery/widgets/bottn_nav_bar.dart';
 import 'package:food_delivery/widgets/fields.dart';
 import 'package:food_delivery/widgets/nav_bar.dart';
 import 'package:food_delivery/widgets/register_by.dart';
 import 'package:food_delivery/widgets/tel_fildes.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -118,7 +117,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     onPressed: () {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (context) => LoginScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => PhoneVerificationScreen(),
+                        ),
                       );
                     },
                     width: width - 32,

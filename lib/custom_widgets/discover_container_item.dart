@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/restaurant_screen.dart';
 
 class DiscoverContainerItem extends StatelessWidget {
   const DiscoverContainerItem({super.key});
@@ -125,19 +126,68 @@ class DiscoverContainerItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
 
-              FoodContainer(image: "assets/images/food1.png",),
+              InkWell(onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return RestaurantScreen();
+                    },
+                  ),
+                ),
+
+              
+              
+              
+              child: FoodContainer(image: "assets/images/food1.png",)),
 
               SizedBox(width: 11.33,),
 
-              FoodContainer(image: "assets/images/food2.png",),
+              InkWell(onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return RestaurantScreen();
+                    },
+                  ),
+                ),
+                
+                
+                child: FoodContainer(image: "assets/images/food2.png",)),
 
               SizedBox(width: 11.33,),
 
-              FoodContainer(image: "assets/images/food4.png",),
+              InkWell(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return RestaurantScreen();
+                    },
+                  ),
+                ),
+                
+                
+                
+                
+                
+                
+                child: FoodContainer(image: "assets/images/food4.png",)),
 
               SizedBox(width: 11.33,),
 
-              FoodContainer(image: "assets/images/food3.png",),
+              InkWell(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return RestaurantScreen();
+                    },
+                  ),
+                ),
+                
+                
+                
+                child: FoodContainer(image: "assets/images/food3.png",)),
 
               
 

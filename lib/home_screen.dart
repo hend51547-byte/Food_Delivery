@@ -1,9 +1,14 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:food_delivery/all_categories.dart';
+import 'package:food_delivery/all_screens.dart/change_location.dart';
+import 'package:food_delivery/category_page.dart';
+import 'package:food_delivery/search_screen.dart';
 import 'package:food_delivery/utensils_screen.dart';
 import 'package:food_delivery/widgets/custom_bottom_nav_bar.dart';
 import 'package:food_delivery/widgets/see_all_circle_HomeScreen.dart';
 import 'package:food_delivery/widgets/trending_card_HomeScreen.dart';
 import 'package:food_delivery/widgets/category_item_HomeScreen.dart';
+import 'package:food_delivery/widgets/recent_SearchScreen_tile.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  String selectedAddress = '32, Kingston Ln.';
   int currentIndex = 0;
 
   @override
@@ -33,35 +39,50 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xffFFF1E8),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(
-                          Icons.my_location,
-                          size: 16,
-                          color: Color(0xffE87A4D),
-                        ),
-                        SizedBox(width: 6),
-                        Text(
-                          '32, Kingston Ln.',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
+                  InkWell(
+                    onTap: () async {
+                      final address = await showModalBottomSheet<String>(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (context) =>
+                            const ChangeLocation(asSheet: true),
+                      );
+
+                      if (address != null && mounted) {
+                        setState(() {
+                          selectedAddress = address;
+                        });
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xffFFF1E8),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.my_location,
+                            size: 16,
                             color: Color(0xffE87A4D),
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 6),
+                          Text(
+                            selectedAddress,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xffE87A4D),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -109,22 +130,29 @@ class _HomeScreenState extends State<HomeScreen> {
 
               const SizedBox(height: 16),
 
-              TextField(
-                decoration: InputDecoration(
-                  filled: true,
-                  fillColor: const Color(0xffF5F6F7),
-                  prefixIcon: const Icon(
-                    Icons.search,
-                    color: Color(0xff29B6F6),
+              InkWell(
+                child: TextField(
+                  readOnly: true,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => SearchScreen()),
                   ),
-                  hintText: 'Search Food, Restaurants etc.',
-                  hintStyle: const TextStyle(
-                    color: Color(0xff9E9E9E),
-                    fontSize: 14,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: const Color(0xffF5F6F7),
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      color: Color(0xff29B6F6),
+                    ),
+                    hintText: 'Search Food, Restaurants etc.',
+                    hintStyle: const TextStyle(
+                      color: Color(0xff9E9E9E),
+                      fontSize: 14,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
               ),
@@ -145,20 +173,54 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CategoryItem(
-                    title: 'Burgers',
-                    image: 'assets/Burgers.png',
-                    isNew: false,
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return CategoryPage();
+                        },
+                      ),
+                    ),
+
+                    child: CategoryItem(
+                      title: 'Burgers',
+                      image: 'assets/Burgers.png',
+                      isNew: false,
+                    ),
                   ),
-                  CategoryItem(
-                    title: 'Grocery',
-                    image: 'assets/Grocery.png',
-                    isNew: false,
+
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return CategoryPage();
+                        },
+                      ),
+                    ),
+
+                    child: CategoryItem(
+                      title: 'Grocery',
+                      image: 'assets/Grocery.png',
+                      isNew: false,
+                    ),
                   ),
-                  CategoryItem(
-                    title: 'Salads',
-                    image: 'assets/Salads.png',
-                    isNew: false,
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return CategoryPage();
+                        },
+                      ),
+                    ),
+
+                    child: CategoryItem(
+                      title: 'Salads',
+                      image: 'assets/Salads.png',
+                      isNew: false,
+                    ),
                   ),
                 ],
               ),
@@ -168,27 +230,39 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CategoryItem(
-                    title: 'Sweets',
-                    image: 'assets/Sweets.png',
-                    isNew: false,
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => CategoryPage()),
+                    ),
+                    child: CategoryItem(
+                      title: 'Sweets',
+                      image: 'assets/Sweets.png',
+                      isNew: false,
+                    ),
                   ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const UtensilsScreen(),
-                        ),
-                      );
-                    },
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const UtensilsScreen(),
+                      ),
+                    ),
                     child: CategoryItem(
                       title: 'Utensils',
                       image: 'assets/Utensils.png',
                       isNew: true,
                     ),
                   ),
-                  const SeeAllCircle(),
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AllCategoriesScreen(),
+                      ),
+                    ),
+                    child: const SeeAllCircle(),
+                  ),
                 ],
               ),
 
