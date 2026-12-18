@@ -74,10 +74,19 @@ class _EditAddressState extends State<EditAddress> {
                     Location(),
                     Positioned(
                       bottom: 0,
-                      right: 150,
+                      right: 85,
                       child: Center(
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return Location();
+                                },
+                              ),
+                            );
+                          },
                           child: Row(
                             children: [
                               Icon(Icons.pin),
@@ -123,102 +132,97 @@ class _EditAddressState extends State<EditAddress> {
             ),
             SizedBox(height: 18),
 
-            
-              
-                   Row(
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => setState(() {
-                            selectedchip = 1;
-                          }),
-                        
-                          child: Chip(
-                            label: SizedBox(
-                              width: double.infinity,
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: TextWidget(
-                                  title: "Leave at Doorstep",
-                                  color: selectedchip == 1
-                                      ? Color(0xffFFFFFF)
-                                      : Color(0xff46505D),
-                                ),
-                              ),
-                            ),
-                            backgroundColor: selectedchip == 1
-                                ? Color(0xff46505D)
-                                : Color(0xffEFF2F5),
-                            shape: RoundedRectangleBorder(
-                              side: BorderSide(color: Color(0xffffffff)),
-                              borderRadius: BorderRadiusGeometry.circular(50),
-                            ),
+            Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() {
+                      selectedchip = 1;
+                    }),
+
+                    child: Chip(
+                      label: SizedBox(
+                        width: double.infinity,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: TextWidget(
+                            title: "Leave at Doorstep",
+                            color: selectedchip == 1
+                                ? Color(0xffFFFFFF)
+                                : Color(0xff46505D),
                           ),
                         ),
                       ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => setState(() {
-                            selectedchip = 2;
-                          }),
-                          child: Chip(
-                            label: SizedBox(
-                              width: double.infinity,
-                              child: FittedBox(
-                                
-                                fit: BoxFit.scaleDown,
-                                child: TextWidget(
-                                  title: "In-Person Handoff",
-                                  color: selectedchip == 2
-                                      ? Color(0xffFFFFFF)
-                                      : Color(0xff46505D),
-                                ),
-                              ),
-                            ),
-                            backgroundColor: selectedchip == 2
-                                ? Color(0xff46505D)
-                                : Color(0xffEFF2F5),
-                            shape: RoundedRectangleBorder(
-                              side: BorderSide(color: Color(0xffffffff)),
-                              borderRadius: BorderRadiusGeometry.circular(50),
-                            ),
-                          ),
-                        ),
+                      backgroundColor: selectedchip == 1
+                          ? Color(0xff46505D)
+                          : Color(0xffEFF2F5),
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Color(0xffffffff)),
+                        borderRadius: BorderRadiusGeometry.circular(50),
                       ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => setState(() {
-                            selectedchip = 3;
-                          }),
-                          child: Chip(
-                            label: SizedBox(
-                              width: double.infinity,
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: TextWidget(
-                                  title: "Meet Outside House",
-                                  color: selectedchip == 3
-                                      ? Color(0xffFFFFFF)
-                                      : Color(0xff46505D),
-                                ),
-                              ),
-                            ),
-                            backgroundColor: selectedchip == 3
-                                ? Color(0xff46505D)
-                                : Color(0xffEFF2F5),
-                            shape: RoundedRectangleBorder(
-                              side: BorderSide(color: Color(0xffffffff)),
-                              borderRadius: BorderRadiusGeometry.circular(50),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-            
-            
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() {
+                      selectedchip = 2;
+                    }),
+                    child: Chip(
+                      label: SizedBox(
+                        width: double.infinity,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: TextWidget(
+                            title: "In-Person Handoff",
+                            color: selectedchip == 2
+                                ? Color(0xffFFFFFF)
+                                : Color(0xff46505D),
+                          ),
+                        ),
+                      ),
+                      backgroundColor: selectedchip == 2
+                          ? Color(0xff46505D)
+                          : Color(0xffEFF2F5),
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Color(0xffffffff)),
+                        borderRadius: BorderRadiusGeometry.circular(50),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() {
+                      selectedchip = 3;
+                    }),
+                    child: Chip(
+                      label: SizedBox(
+                        width: double.infinity,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: TextWidget(
+                            title: "Meet Outside House",
+                            color: selectedchip == 3
+                                ? Color(0xffFFFFFF)
+                                : Color(0xff46505D),
+                          ),
+                        ),
+                      ),
+                      backgroundColor: selectedchip == 3
+                          ? Color(0xff46505D)
+                          : Color(0xffEFF2F5),
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Color(0xffffffff)),
+                        borderRadius: BorderRadiusGeometry.circular(50),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
 
             SizedBox(height: 35),
             GestureDetector(

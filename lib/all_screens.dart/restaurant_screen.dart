@@ -9,6 +9,7 @@ import 'package:food_delivery/custom_widgets/more_option_bottom_sheet.dart';
 import 'package:food_delivery/custom_widgets/tab_bar_widget.dart';
 import 'package:food_delivery/model/category_data.dart';
 import 'package:food_delivery/model/items_data.dart';
+import 'package:food_delivery/all_screens.dart/resturant_menu.dart';
 
 class RestaurantScreen extends StatefulWidget {
   const RestaurantScreen({super.key});
@@ -100,7 +101,7 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                               ),
 
                               Container(
-                                padding: EdgeInsets.all(16),
+                                padding: EdgeInsets.all(11),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: Color(0xffEFF2F5),
@@ -142,6 +143,17 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
               SizedBox(height: 18),
 
               TabBarWidget(),
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ResturantMenu(),
+                    ),
+                  );
+                },
+                child: const Text("View Full Menu"),
+              ),
 
               SizedBox(height: 18),
 

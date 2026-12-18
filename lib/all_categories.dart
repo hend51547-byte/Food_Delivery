@@ -13,40 +13,19 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
   String _searchQuery = '';
 
   final List<_CategoryModel> _allCategories = const [
-    _CategoryModel(
-      title: 'Burgers',
-      imagePath: 'assets/Burgers.png',
-    ),
-    _CategoryModel(
-      title: 'Grocery',
-      imagePath: 'assets/Grocery.png',
-    ),
-    _CategoryModel(
-      title: 'Salads',
-      imagePath: 'assets/Salads.png',
-    ),
-    _CategoryModel(
-      title: 'Sweets',
-      imagePath: 'assets/Sweets.png',
-    ),
+    _CategoryModel(title: 'Burgers', imagePath: 'assets/Burgers.png'),
+    _CategoryModel(title: 'Grocery', imagePath: 'assets/Grocery.png'),
+    _CategoryModel(title: 'Salads', imagePath: 'assets/Salads.png'),
+    _CategoryModel(title: 'Sweets', imagePath: 'assets/Sweets.png'),
     _CategoryModel(
       title: 'Utensils',
       imagePath: 'assets/Utensils.png',
       badgeText: 'NEW',
       badgeColor: Color(0xFFE5A46B),
     ),
-    _CategoryModel(
-      title: 'Indian',
-      imagePath: 'assets/Indian.png',
-    ),
-    _CategoryModel(
-      title: 'Pizza',
-      imagePath: 'assets/Pizza.png',
-    ),
-    _CategoryModel(
-      title: 'Chicken',
-      imagePath: 'assets/Chicken.png',
-    ),
+    _CategoryModel(title: 'Indian', imagePath: 'assets/Indian.png'),
+    _CategoryModel(title: 'Pizza', imagePath: 'assets/Pizza.png'),
+    _CategoryModel(title: 'Chicken', imagePath: 'assets/Chicken.png'),
     _CategoryModel(
       title: 'Diet',
       imagePath: 'assets/Diet.png',
@@ -59,10 +38,7 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
       badgeText: 'NEW',
       badgeColor: Color(0xFFE5A46B),
     ),
-    _CategoryModel(
-      title: 'Burritos',
-      imagePath: 'assets/Burritos.png',
-    ),
+    _CategoryModel(title: 'Burritos', imagePath: 'assets/Burritos.png'),
   ];
 
   @override
@@ -85,24 +61,15 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               GestureDetector(
                 onTap: () {
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => const HomeScreen()),
-                    (route) => false,
-                  );
+                  Navigator.pop(context);
                 },
                 behavior: HitTestBehavior.opaque,
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.arrow_back,
-                      size: 20,
-                      color: Color(0xFF2D3139),
-                    ),
+                    Icon(Icons.arrow_back, size: 20, color: Color(0xFF2D3139)),
                     SizedBox(width: 8),
                     Text(
                       'Back',
@@ -150,7 +117,10 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
                     ),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
-                            icon: const Icon(Icons.close, color: Color(0xFF9EA5B1)),
+                            icon: const Icon(
+                              Icons.close,
+                              color: Color(0xFF9EA5B1),
+                            ),
                             onPressed: () {
                               _searchController.clear();
                               setState(() {
@@ -176,10 +146,7 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
                   child: Center(
                     child: Text(
                       'No categories found',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFF8C939E),
-                      ),
+                      style: TextStyle(fontSize: 16, color: Color(0xFF8C939E)),
                     ),
                   ),
                 )
@@ -227,7 +194,6 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-
                 Image.asset(
                   category.imagePath,
                   width: 44,
