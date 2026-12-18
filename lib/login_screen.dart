@@ -5,7 +5,7 @@ import 'package:food_delivery/widgets/bottn_nav_bar.dart';
 import 'package:food_delivery/widgets/fields.dart';
 import 'package:food_delivery/widgets/nav_bar.dart';
 import 'package:food_delivery/widgets/register_by.dart';
-
+import 'package:food_delivery/all_screens.dart/bottom_nav_bar_screen.dart';
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -120,9 +120,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   BottonNavBar(
                     onPressed: () {
-                      Navigator.pushReplacement(
+                      Navigator.pushAndRemoveUntil(
                         context,
-                        MaterialPageRoute(builder: (context) => HomeScreen()),
+                        MaterialPageRoute(builder: (context) =>const BottomNavBarScreen()),
+                        (Route)=>false
                       );
                     },
                     width: width - 32,
