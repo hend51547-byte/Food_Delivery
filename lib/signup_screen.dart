@@ -1,6 +1,7 @@
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:food_delivery/login_screen.dart';
+import 'package:food_delivery/phone_verification_screen.dart';
 import 'package:food_delivery/widgets/bottn_nav_bar.dart';
 import 'package:food_delivery/widgets/fields.dart';
 import 'package:food_delivery/widgets/nav_bar.dart';
@@ -114,10 +115,20 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                   ),
-                  BottonNavBar(
-                    width: width - 32,
-                    text: 'Login',
-                    nameicon: Icons.arrow_forward_ios,
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return PhoneVerificationScreen();
+                        },
+                      ),
+                    ),
+                    child: BottonNavBar(
+                      width: width - 32,
+                      text: 'Login',
+                      nameicon: Icons.arrow_forward_ios,
+                    ),
                   ),
                   SizedBox(height: 20),
                 ],

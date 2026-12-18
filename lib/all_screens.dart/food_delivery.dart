@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery/all_screens.dart/splash_screen.dart';
+import 'package:food_delivery/home_screen.dart';
 
 import 'package:food_delivery/onborder_screen.dart';
 
@@ -30,7 +32,7 @@ class FoodDelivery extends StatelessWidget {
       ),
 
 
-      home: OnborderScreen(),
+      home: HomeScreen(),
 
       
       

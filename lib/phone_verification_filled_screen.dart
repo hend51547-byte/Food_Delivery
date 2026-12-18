@@ -14,17 +14,12 @@ class PhoneVerificationFilledScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               InkWell(
                 onTap: () => Navigator.pop(context),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.arrow_back,
-                      size: 20,
-                      color: Color(0xff2D3139),
-                    ),
+                    Icon(Icons.arrow_back, size: 20, color: Color(0xff2D3139)),
                     SizedBox(width: 8),
                     Text(
                       'Back',
@@ -121,10 +116,7 @@ class PhoneVerificationFilledScreen extends StatelessWidget {
                   children: [
                     const Text(
                       "Didnâ€™t Receive Code? ",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Color(0xff7C828D),
-                      ),
+                      style: TextStyle(fontSize: 14, color: Color(0xff7C828D)),
                     ),
                     GestureDetector(
                       onTap: () {},
@@ -149,37 +141,46 @@ class PhoneVerificationFilledScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const HomeScreen(),
-                    ),
+                    MaterialPageRoute(builder: (context) => const HomeScreen()),
                     (route) => false,
                   );
                 },
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                  decoration: BoxDecoration(
-                    color: const Color(0xff4BB4E6),
-                    borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  onTap: () => Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return HomeScreen();
+                      },
+                    ),
+                    (e)=>false,
                   ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Verify and Continue',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 18),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff4BB4E6),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Verify and Continue',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 8),
-                      Icon(
-                        Icons.check_circle_outline,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                    ],
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.check_circle_outline,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -4,6 +4,7 @@ import 'package:food_delivery/all_screens.dart/location.dart';
 import 'package:food_delivery/all_screens.dart/meal_collapsed.dart';
 import 'package:food_delivery/custom_widgets.dart/long_container.dart';
 import 'package:food_delivery/custom_widgets.dart/text_widget.dart';
+import 'package:food_delivery/home_screen.dart';
 
 class ChangeLocation extends StatefulWidget {
   const ChangeLocation({super.key});
@@ -36,22 +37,44 @@ class _ChangeLocationState extends State<ChangeLocation> {
                     SizedBox(height: 29),
                     Align(
                       alignment: AlignmentGeometry.centerEnd,
-                      child: Container(
-                        width: 43,
-                        height: 43,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(100),
-                          color: Color(0xffD5DEE7),
-                        ),
+                      child: InkWell( onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return HomeScreen();
+                    },
+                  ),
+                ),
 
-                        child: Icon(Icons.close),
+
+
+                        child: Container(
+                          width: 43,
+                          height: 43,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(100),
+                            color: Color(0xffD5DEE7),
+                          ),
+                        
+                          child: Icon(Icons.close),
+                        ),
                       ),
                     ),
-                    TextWidget(
-                      title: "Edit Address",
-                      color: Color(0xff292D32),
-                      fontWeight: FontWeight(500),
-                      fontsize: 24,
+                    InkWell(
+                       onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return EditAddress();
+                    },
+                  ),
+                ),
+                      child: TextWidget(
+                        title: "Edit Address",
+                        color: Color(0xff292D32),
+                        fontWeight: FontWeight(500),
+                        fontsize: 24,
+                      ),
                     ),
                     SizedBox(height: 8),
                     TextFormField(
@@ -86,14 +109,34 @@ class _ChangeLocationState extends State<ChangeLocation> {
                       fontsize: 21,
                     ),
                     SizedBox(height: 21),
-                    Rowaddress(
-                      icon: Icons.home,
-                      title: "34, George Avenue, Brampton,\nON L6T 8H6",
+                    InkWell(
+                       onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return HomeScreen();
+                    },
+                  ),
+                ),
+                      child: Rowaddress(
+                        icon: Icons.home,
+                        title: "34, George Avenue, Brampton,\nON L6T 8H6",
+                      ),
                     ),
                     Divider(height: 30, color: Color(0xffD5DEE7)),
-                    Rowaddress(
-                      icon: Icons.analytics,
-                      title: "31244, King Street, Toronto, ON",
+                    InkWell(
+                      onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return HomeScreen();
+                    },
+                  ),
+                ),
+                      child: Rowaddress(
+                        icon: Icons.analytics,
+                        title: "31244, King Street, Toronto, ON",
+                      ),
                     ),
                     Divider(height: 30, color: Color(0xffD5DEE7)),
                     Row(
@@ -114,9 +157,19 @@ class _ChangeLocationState extends State<ChangeLocation> {
                       ],
                     ),
                     SizedBox(height: 35),
-                    Rowaddress(
-                      icon: Icons.location_on_rounded,
-                      title: "56, George Avenue, Brampton, ON",
+                    InkWell(
+                      onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return HomeScreen();
+                    },
+                  ),
+                ),
+                      child: Rowaddress(
+                        icon: Icons.location_on_rounded,
+                        title: "56, George Avenue, Brampton, ON",
+                      ),
                     ),
                     Divider(height: 30, color: Color(0xffD5DEE7)),
                     SizedBox(height: 180),
@@ -132,10 +185,21 @@ class _ChangeLocationState extends State<ChangeLocation> {
                           );
                         },
                       ),
-                      child: LongContainer(
-                        containerColor: Color(0xff45B8E9),
-                        icon: Icons.check_circle,
-                        text: "Use Current Location",
+                      child: InkWell(
+
+                         onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return HomeScreen();
+                    },
+                  ),
+                ),
+                        child: LongContainer(
+                          containerColor: Color(0xff45B8E9),
+                          icon: Icons.check_circle,
+                          text: "Use Current Location",
+                        ),
                       ),
                     ),
                   ],
