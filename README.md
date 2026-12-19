@@ -164,7 +164,6 @@ screenshots/
 | [google_maps_flutter](https://pub.dev/packages/google_maps_flutter) | Declared map dependency; the documented Location screen uses flutter_map. |
 | [cupertino_icons](https://pub.dev/packages/cupertino_icons) | Additional icon package declared in the project. |
 
-## Responsive Design
 
 The interface uses Flutter layout constraints and reusable widgets instead of relying only on fixed screen widths.
 
