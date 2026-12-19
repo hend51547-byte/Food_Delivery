@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      
+
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -36,19 +36,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Flexible(
                     child: InkWell(
-                      onTap: () async {
-                        final address = await showModalBottomSheet<String>(
+                      onTap: () {
+                        showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,
-                          builder: (context) =>
-                              const ChangeLocation(asSheet: true),
+                          constraints: BoxConstraints(maxHeight: 790),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(30))),
+                          builder: (context) {
+                            return ChangeLocation();
+                          },
                         );
-
-                        if (address != null && mounted) {
-                          setState(() {
-                            selectedAddress = address;
-                          });
-                        }
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
