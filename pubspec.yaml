@@ -44,6 +44,7 @@ dependencies:
   google_maps_flutter: ^2.20.1
   flutter_map: ^8.4.0
   latlong2: ^0.10.1
+  easy_localization: ^3.0.8
   
   
  
@@ -78,6 +79,8 @@ flutter:
     - assets/brands/
     - assets/
     - assets/images/
+    - assets/translations/
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

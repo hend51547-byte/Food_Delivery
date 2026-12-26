@@ -1,4 +1,5 @@
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class NavBar extends StatelessWidget {
@@ -34,7 +35,7 @@ class NavBar extends StatelessWidget {
 
       iconBuilder: (value) {
         return Text(
-          value == 0 ? "Login" : "Sign Up",
+          value == 0 ? "login_key".tr() : "signup_key".tr(),
           style: TextStyle(
             color: currentIndex == value
                 ? Colors.white

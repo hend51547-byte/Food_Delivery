@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:food_delivery/login_screen.dart';
 import 'package:food_delivery/phone_verification_screen.dart';
@@ -18,6 +19,7 @@ class _SignupScreenState extends State<SignupScreen> {
   int currentIndex = 0;
   @override
   Widget build(BuildContext context) {
+    context.locale;
     double width = MediaQuery.sizeOf(context).width
         .clamp(0.0, 600.0)
         .toDouble();
@@ -37,11 +39,11 @@ class _SignupScreenState extends State<SignupScreen> {
                         children: [
                           SizedBox(height: 8),
                           Text(
-                            "Welcome!",
+                            "Welcome_key".tr(),
                             style: TextStyle(fontSize: 36, fontWeight: .w500),
                           ),
                           Text(
-                            "Sign up or Login to your Account",
+                            "Signup_login_key".tr(),
                             style: TextStyle(
                               fontSize: 17,
                               color: Color(0xff6A798A),
@@ -63,31 +65,31 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           SizedBox(height: 20),
                           Text(
-                            "Enter your Name",
+                            "name_label_key".tr(),
                             style: TextStyle(fontSize: 17),
                           ),
                           SizedBox(height: 7),
                           Fields(
-                            hinttext: "Enter your Name",
+                            hinttext: "name_hint_key".tr(),
                             obscuretext: false,
                           ),
                           SizedBox(height: 25),
                           TelFields(),
                           SizedBox(height: 25),
                           Text(
-                            "Create Password",
+                            "password_label_key".tr(),
                             style: TextStyle(fontSize: 17),
                           ),
                           SizedBox(height: 7),
                           Fields(
-                            hinttext: "Enter your Password",
+                            hinttext: "password_hint_key".tr(),
                             obscuretext: true,
                           ),
                           SizedBox(height: 25),
                           Row(
                             children: [
                               Text(
-                                "Or Login Using:",
+                                "or_login_key".tr(),
                                 style: TextStyle(
                                   fontSize: 17,
                                   color: Color(0xff6A798A),
@@ -109,6 +111,19 @@ class _SignupScreenState extends State<SignupScreen> {
                               RegisterBy(image: "assets/register/facebook.png"),
                             ],
                           ),
+
+                          SizedBox(height: 20),
+                          ElevatedButton(
+                            onPressed: () {
+                              if (context.locale.languageCode == 'en') {
+                                context.setLocale(Locale('ar'));
+                              } else {
+                                context.setLocale(Locale('en'));
+                              }
+                              print(context.locale.toString());
+                            },
+                            child: Text("change_language_key".tr()),
+                          ),
                         ],
                       ),
                     ),
@@ -123,7 +138,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       );
                     },
                     width: width - 32,
-                    text: 'Login',
+                    text: "login_key".tr(),
                     nameicon: Icons.arrow_forward_ios,
                   ),
                   SizedBox(height: 20),

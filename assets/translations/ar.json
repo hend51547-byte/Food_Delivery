@@ -1,0 +1,16 @@
+{
+  "Welcome_key": "مرحباً!",
+  "Signup_login_key": "سجّل أو سجّل دخولك إلى حسابك",
+  "login_key": "تسجيل الدخول",
+  "signup_key": "إنشاء حساب",
+  "name_hint_key": "أدخل اسمك",
+  "name_label_key": "أدخل اسمك",
+  "password_label_key": "أنشئ كلمة مرور",
+  "password_hint_key": "أدخل كلمة المرور",
+  "or_login_key": "أو سجّل الدخول باستخدام",
+  "change_language_key": "تغيير اللغة",
+  "email_label_key": "البريد الإلكتروني",
+  "email_hint_key": "أدخل بريدك الإلكتروني",
+  "password_key": "كلمة المرور",
+  "forgot_password_key": "نسيت كلمة المرور؟"
+}

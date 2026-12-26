@@ -1,0 +1,18 @@
+{
+  "Welcome_key": "Welcome!",
+  "Signup_login_key": "Sign up or Login to your Account",
+  "login_key": "Login",
+  "signup_key": "Sign Up",
+  "name_hint_key": "Enter your Name",
+  "name_label_key": "Enter your Name",
+  "password_label_key": "Create Password",
+  "password_hint_key": "Enter your Password",
+  "or_login_key": "Or Login Using:",
+  "change_language_key": "change language",
+  
+ 
+  "email_label_key": "Email Address",
+  "email_hint_key": "Enter your Email",
+  "password_key": "Password",
+  "forgot_password_key": "Forgot Password?"
+}

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:food_delivery/home_screen.dart';
 import 'package:food_delivery/signup_screen.dart';
@@ -35,11 +36,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           SizedBox(height: 8),
                           Text(
-                            "Welcome!",
+                            "Welcome_key".tr(),
                             style: TextStyle(fontSize: 36, fontWeight: .w500),
                           ),
                           Text(
-                            "Sign up or Login to your Account",
+                              "Signup_login_key".tr(),
                             style: TextStyle(
                               fontSize: 17,
                               color: Color(0xff6A798A),
@@ -60,17 +61,17 @@ class _LoginScreenState extends State<LoginScreen> {
                             },
                           ),
                           SizedBox(height: 20),
-                          Text("Email Address", style: TextStyle(fontSize: 17)),
+                          Text("email_label_key".tr(), style: TextStyle(fontSize: 17)),
                           SizedBox(height: 8),
                           Fields(
-                            hinttext: "Enter your Email",
+                            hinttext:  "email_hint_key".tr(),
                             obscuretext: false,
                           ),
                           SizedBox(height: 20),
-                          Text("Password", style: TextStyle(fontSize: 17)),
+                          Text("password_label_key".tr(), style: TextStyle(fontSize: 17)),
                           SizedBox(height: 8),
                           Fields(
-                            hinttext: "Enter your Password",
+                            hinttext: "password_hint_key".tr(),
                             obscuretext: true,
                           ),
 
@@ -79,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: Align(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                "Forgot Password?",
+                                "forgot_password_key".tr(),
                                 style: TextStyle(
                                   color: Color(0xff6A798A),
                                   decoration: TextDecoration.underline,
@@ -92,7 +93,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Row(
                             children: [
                               Text(
-                                "Or Login Using:",
+                                "or_login_key".tr(),
                                 style: TextStyle(
                                   fontSize: 17,
                                   color: Color(0xff6A798A),
@@ -127,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       );
                     },
                     width: width - 32,
-                    text: 'Login',
+                    text: "login_key".tr(),
                     nameicon: Icons.arrow_forward_ios,
                   ),
                   SizedBox(height: 20),

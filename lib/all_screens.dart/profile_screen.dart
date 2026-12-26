@@ -11,7 +11,7 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Profile'),
         centerTitle: true,
-        elevation: 0,
+        
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
