@@ -1,5 +1,19 @@
-# Food Delivery App
 
+
+
+
+
+
+
+
+
+
+
+
+
+https://github.com/user-attachments/assets/639f9d5c-8e93-470f-a77a-73257646cb71
+
+# Food Delivery App
 A Flutter UI project for browsing food categories, discovering restaurants, exploring menus, customizing meals, viewing kitchen utensils and managing delivery addresses.
 
 **Project stage:** UI and navigation prototype. The gallery documents **27 screens and UI states** captured on an Android phone, including the three onboarding pages, both phone verification states and the collapsed and expanded meal states.
